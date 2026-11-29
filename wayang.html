@@ -4,33 +4,113 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5efe6">
-  <meta name="description" content="Catetan Wayang Sunda — tempat nyatet profil tokoh, unsur carita, jeung ajén budaya.">
+  <meta name="description" content="Catetan Wayang Sunda — sumber carita, struktur pagelaran, unsur intrinsik, jeung unsur pagelaran wayang golék.">
   <title>Catetan Wayang — Tugas Catetan Sunda</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wayang.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="wayang-page" id="top">
   <div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
-  <header class="site-header"><a class="brand" href="index.html" aria-label="Catetan Sunda, halaman utama"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a><a class="header-back" href="index.html">← <span>Halaman utama</span></a></header>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Catetan Sunda, halaman utama"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a>
+    <a class="header-back" href="index.html">← Kaca utama</a>
+  </header>
 
   <main>
-    <section class="page-hero section-pad">
-      <div class="page-hero-copy" data-reveal><p class="eyebrow"><span class="eyebrow-line"></span> CATETAN 02 · SENI PANGGUNG</p><h1>Catetan<br><em>Wayang.</em></h1><p class="hero-copy">Ngawincik lalakon, tokoh, jeung piwuruk anu nyampak dina seni wayang Sunda.</p><div class="page-meta"><span>JEJER: WAYANG SUNDA</span><span>WARISAN BUDAYA</span></div></div>
-      <div class="page-hero-art wayang-art" aria-hidden="true" data-reveal><div class="puppet-head"></div><div class="puppet-body"></div><div class="puppet-arm"></div><div class="puppet-ornament">✳</div><span class="art-art-label">SENI WAYANG<br>GOLEK SUNDA</span></div>
+    <section class="page-hero section-pad wayang-hero">
+      <div class="page-hero-copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-line"></span> CATETAN 02 · SENI PANGGUNG</p>
+        <h1>Carita<br><em>Wayang.</em></h1>
+        <p class="hero-copy">Ngulik sumber carita, runtuyan pagelaran, unsur intrinsik, jeung rupa-rupa pakakas dina pintonan wayang golék Sunda.</p>
+        <div class="page-meta"><span>4 BAGIAN</span><span>·</span><span>CATETAN BUDAYA SUNDA</span></div>
+      </div>
+      <div class="page-hero-art wayang-art" aria-hidden="true" data-reveal><div class="puppet-head"></div><div class="puppet-body"></div><div class="puppet-arm"></div><div class="puppet-ornament">✳</div><div class="art-caption"><span>02 / 03</span><span>CARITA &amp; PANGGUNG</span></div></div>
     </section>
 
-    <section class="notes-layout section-pad">
-      <aside class="notes-aside" data-reveal><p class="eyebrow">DINA CATETAN</p><a href="#profil">01 / Profil tokoh</a><a href="#intrinsik">02 / Unsur intrinsik</a><a href="#budaya">03 / Ajén budaya</a><a href="#tambahan">04 / Catetan tambahan</a><div class="aside-ornament" aria-hidden="true">◇</div></aside>
-      <div class="notes-content">
-        <article class="note-block" id="profil" data-reveal><span class="note-number">01</span><div><p class="eyebrow">PROFIL TOKOH / LAKON</p><h2>[Tulis tokoh atawa judul lakon]</h2><p class="placeholder-copy">[Jentrekeun ngaran tokoh atawa lakon, asal-usulna, ciri-ciri, jeung kalungguhanana dina carita.]</p><div class="detail-chips"><span>Ngaran: [Eusian]</span><span>Asal: [Eusian]</span><span>Watek: [Eusian]</span></div></div></article>
-        <article class="note-block" id="intrinsik" data-reveal><span class="note-number">02</span><div><p class="eyebrow">UNSUR INTRINSIK / CARITA</p><h2>Ngawangun lalakon.</h2><p class="placeholder-copy">[Eusian unsur carita: téma, galur, latar tempat jeung waktu, tokoh, watek, konflik, sarta amanat. Tambahkeun ringkesan jalan carita.]</p><div class="story-grid"><div><b>Téma</b><span>[Eusian]</span></div><div><b>Galur</b><span>[Eusian]</span></div><div><b>Latar</b><span>[Eusian]</span></div><div><b>Amanat</b><span>[Eusian]</span></div></div></div></article>
-        <article class="note-block" id="budaya" data-reveal><span class="note-number">03</span><div><p class="eyebrow">AJÉN BUDAYA</p><h2>Piwuruk tina panggung.</h2><p class="placeholder-copy">[Tuliskeun ajén budaya jeung kahirupan anu kapanggih dina carita, saperti silih tulungan, kawani, kajujuran, atawa hormat ka kolot.]</p></div></article>
-        <article class="note-block" id="tambahan" data-reveal><span class="note-number">04</span><div><p class="eyebrow">CATETAN TAMBAHAN</p><h2>Inpo séjénna.</h2><p class="placeholder-copy">[Tambahkeun sumber bacaan, istilah penting, ilustrasi anu rék diasupkeun, atawa catetan séjén ngeunaan wayang Sunda.]</p></div></article>
+    <section class="lesson-area section-pad" aria-label="Materi wayang">
+      <div class="lesson-toolbar" data-reveal>
+        <div class="lesson-toolbar-heading"><p class="eyebrow">PAMILIH JEJER</p><p>Pilih hiji bagian pikeun museurkeun bacaan.</p></div>
+        <div class="lesson-filters" role="group" aria-label="Filter bagian materi">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Sadaya Bahasan</button>
+          <button class="filter-button" type="button" data-filter="sumber" aria-pressed="false">1. Sumber &amp; Carangan</button>
+          <button class="filter-button" type="button" data-filter="struktur" aria-pressed="false">2. Struktur Pagelaran</button>
+          <button class="filter-button" type="button" data-filter="intrinsik" aria-pressed="false">3. Unsur Intrinsik</button>
+          <button class="filter-button" type="button" data-filter="pagelaran" aria-pressed="false">4. Unsur Pagelaran</button>
+        </div>
+      </div>
+
+      <nav class="jump-bar" aria-label="Luncat ka bagian materi" data-reveal>
+        <span class="jump-label">LUNCAT KA</span>
+        <a href="#bagian-1" data-jump="sumber">01 <span>Sumber &amp; Carangan</span></a>
+        <a href="#bagian-2" data-jump="struktur">02 <span>Struktur Pagelaran</span></a>
+        <a href="#bagian-3" data-jump="intrinsik">03 <span>Unsur Intrinsik</span></a>
+        <a href="#bagian-4" data-jump="pagelaran">04 <span>Unsur Pagelaran</span></a>
+      </nav>
+
+      <div class="lesson-list">
+        <article class="lesson-card" id="bagian-1" data-section="sumber" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number" aria-label="Bagian 1">01</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 1 · CARITA</p><h2>Sumber Carita &amp; Carangan</h2></div><button class="card-expand" type="button" aria-expanded="false" aria-label="Buka atawa tutup bagian Sumber Carita jeung Carangan"><span aria-hidden="true">+</span></button></header>
+          <div class="lesson-card-body"><div class="concept-grid source-grid">
+            <article class="lesson-subcard"><span class="mini-number">A</span><h3>Ramayana</h3><p>Nyaritakeun lalampahan Prabu Rama Wijaya dina nyalametkeun Déwi Sinta ti Rahwana (nagara Aléngka) kalayan dibantuan ku pasukan wanara nu dipingpin ku Hanoman.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">B</span><h3>Mahabharata</h3><p>Pacéngkadan kulawarga agung turunan Barata antara Pandawa (Yudistira, Bima, Arjuna, Nakula, Sadéwa) sareng Kurawa (nu dipingpin ku Duryodana) dugi ka puncakna dina perang Bharatayuda.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">C</span><h3>Carita Carangan</h3><p>Sempalan atawa gubahan dalang di luar naskah asli India (saperti carita kabodoan jeung kawijaksanaan Si Cépot) anu ngajadikeun pintonan leuwih hirup tur deukeut jeung kahirupan sapopoé masarakat Sunda.</p></article>
+          </div></div>
+        </article>
+
+        <article class="lesson-card" id="bagian-2" data-section="struktur" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number" aria-label="Bagian 2">02</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 2 · RUNTUYAN</p><h2>Struktur Pagelaran</h2></div><button class="card-expand" type="button" aria-expanded="false" aria-label="Buka atawa tutup bagian Struktur Pagelaran"><span aria-hidden="true">+</span></button></header>
+          <div class="lesson-card-body">
+            <div class="sequence-intro"><span class="subcard-label">RUNTUYAN PAGELARAN</span><p>Pencét salah sahiji tahapan pikeun nyorot tempatna dina runtuyan.</p></div>
+            <ol class="performance-sequence" aria-label="Runtuyan tahapan pagelaran">
+              <li><button type="button" class="sequence-step" data-stage="0" aria-pressed="false"><span>01</span>Kakawén</button></li>
+              <li><button type="button" class="sequence-step" data-stage="1" aria-pressed="false"><span>02</span>Murwa</button></li>
+              <li><button type="button" class="sequence-step" data-stage="2" aria-pressed="false"><span>03</span>Nyandra</button></li>
+              <li><button type="button" class="sequence-step" data-stage="3" aria-pressed="false"><span>04</span>Lalakon</button></li>
+              <li><button type="button" class="sequence-step" data-stage="4" aria-pressed="false"><span>05</span>Antarwacana</button></li>
+              <li><button type="button" class="sequence-step" data-stage="5" aria-pressed="false"><span>06</span>Tanceb Kayon</button></li>
+            </ol>
+            <div class="concept-grid structure-grid">
+              <article class="lesson-subcard stage-card" data-stage-card="0"><span class="mini-number">01</span><h3>Kakawén</h3><p>Kawih bubuka ti dalang dina basa Kawi (Jawa Kuno) anu eusina mangrupa papatah atawa gambaran kaayaan.</p></article>
+              <article class="lesson-subcard stage-card" data-stage-card="1"><span class="mini-number">02</span><h3>Murwa</h3><p>Kekecapan bubuka ti dalang sabada kakawén pikeun nandaan dimimitianana carita.</p></article>
+              <article class="lesson-subcard stage-card" data-stage-card="2"><span class="mini-number">03</span><h3>Nyandra</h3><p>Caritaan prolog ti dalang nu dipirig gamelan pikeun ngagambarkeun kaayaan karaton, kaagungan raja, atawa suasana adegan.</p></article>
+              <article class="lesson-subcard stage-card" data-stage-card="3"><span class="mini-number">04</span><h3>Lalakon</h3><p>Inti pintonan nu ngawengku alur carita, konflik, perang, sarta banyolan panakawan pikeun ngaleungitkeun katégangan.</p></article>
+              <article class="lesson-subcard stage-card" data-stage-card="4"><span class="mini-number">05</span><h3>Antarwacana</h3><p>Paguneman (dialog) antar-inohong dina lumangsungna carita pagelaran.</p></article>
+              <article class="lesson-subcard stage-card" data-stage-card="5"><span class="mini-number">06</span><h3>Tanceb Kayon</h3><p>Tanda réngséna pagelaran nalika kayon (gunungan) ditancebkeun sarta dipungkas ku piwuruk ti dalang.</p></article>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="bagian-3" data-section="intrinsik" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number" aria-label="Bagian 3">03</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 3 · CARITA</p><h2>Unsur Intrinsik Carita</h2></div><button class="card-expand" type="button" aria-expanded="false" aria-label="Buka atawa tutup bagian Unsur Intrinsik Carita"><span aria-hidden="true">+</span></button></header>
+          <div class="lesson-card-body"><div class="concept-grid">
+            <article class="lesson-subcard"><span class="mini-number">01</span><h3>Téma</h3><p>Gagasan utama carita, saperti tarungna kahadéan ngalawan kagoréngan, kawajiban (dharma), kapamingpinan, kasatiaan, atawa kritik sosial.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">02</span><h3>Inohong sareng Watek</h3><p>Tokoh jeung pasipatanana nu kabagi kana golongan satria/hadé (Arjuna nu lemes tur wijaksana, Bima nu gagah tur togmol), golongan buta/angkara (Rahwana, Kurawa), sarta panakawan (Semar, Cépot/Astrajingga, Déwala, Garéng) nu nepikeun piwuruk, humor, jeung sawangan rahayat leutik.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">03</span><h3>Galur (Plot)</h3><p>Runtuyan kajadian ti mimiti bubuka (wawaran kaayaan), munculna pasualan, puncak pasualan (klimaks), nepi ka pungkasan (resolusi).</p></article>
+            <article class="lesson-subcard"><span class="mini-number">04</span><h3>Latar (Setting)</h3><p>Wewengkon (karaton Amarta, Astina, Aléngka, leuweung), waktu (beurang/peuting, jaman baheula), sarta suasana (gumbira, tegang, haru).</p></article>
+            <article class="lesson-subcard"><span class="mini-number">05</span><h3>Puseur Sawang</h3><p>Sudut pandang jalma katilu (serba tahu) anu dipidangkeun ngaliwatan sora jeung gerak dalang.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">06</span><h3>Amanat</h3><p>Pesen moral atawa piwuruk hirup pikeun nu lalajo, saperti kudu adil, ulah sarakah, sarta silih ajénan.</p></article>
+          </div></div>
+        </article>
+
+        <article class="lesson-card" id="bagian-4" data-section="pagelaran" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number" aria-label="Bagian 4">04</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 4 · PANGGUNG</p><h2>Unsur Pagelaran</h2></div><button class="card-expand" type="button" aria-expanded="false" aria-label="Buka atawa tutup bagian Unsur Pagelaran"><span aria-hidden="true">+</span></button></header>
+          <div class="lesson-card-body"><div class="concept-grid equipment-grid">
+            <article class="lesson-subcard"><span class="mini-number">01</span><h3>Dalang</h3><p>Puseur pagelaran nu ngatur jalanna carita, ngagerakkeun wayang, nyarita pikeun sakabéh inohong, ngawihkeun kakawén/suluk, sarta ngetrok kécék atawa cempala pikeun ngatur témpo.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">02</span><h3>Wayang Golék</h3><p>Bonéka kai tilu diménsi kalayan wanda raray, pakéan, sarta proporsi awak nu béda pikeun nandaan watek jeung kalungguhan tokoh.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">03</span><h3>Wiyaga (Panayagan)</h3><p>Kelompok pamaén waditra (alat musik tradisional Sunda) nu mirig pagelaran.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">04</span><h3>Sindén (Juru Kawih)</h3><p>Juru kawih wanoja nu ngahaleuangkeun kawih Sunda di sela-sela pagelaran.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">05</span><h3>Waditra / Gamelan Saléndro</h3><p>Pakakas musik utama nu ngawengku saron, bonang, selentem, kendang, goong, kempul, ketuk, sarta rebab.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">06</span><h3>Juru Alok</h3><p>Nu ngahaleuangkeun alokan pikeun nambahan ramé jeung ngawarnaan suasana pagelaran.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">07</span><h3>Catrik</h3><p>Asistén dalang nu mantuan nyiapkeun jeung ngatur wayang salila pintonan lumangsung.</p></article>
+            <article class="lesson-subcard"><span class="mini-number">08</span><h3>Perlengkapan Panggung</h3><p>Ngawengku kotak (wadah wayang), debog (tempat nancebkeun wayang), geulang/kécék, sarta kakayon/gunungan (simbol kahirupan, alam semesta, atawa tanda ganti babak).</p></article>
+          </div></div>
+        </article>
       </div>
     </section>
 
-    <section class="next-page section-pad" data-reveal><div><p class="eyebrow">CATETAN SAMÉMÉHNA</p><h2>Balik deui ka<br><em>pedaran.</em></h2></div><a class="button button-primary ripple" href="pedaran.html"><span>Catetan Pedaran</span><span class="button-arrow" aria-hidden="true">↗</span></a></section>
+    <section class="next-page section-pad" data-reveal><div><p class="eyebrow">CATETAN SAMÉMÉHNA</p><h2>Balik deui ka<br><em>pedaran.</em></h2></div><a class="button button-primary ripple" href="pedaran.html"><span>Ka Catetan Pedaran</span><span class="button-arrow" aria-hidden="true">↗</span></a></section>
   </main>
-  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a><p>Ngamumule budaya, ngariksa carita.</p><a class="footer-home" href="index.html">← Balik ka halaman utama</a></footer>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a><p>Ngamumule budaya, ngariksa carita.</p><a class="footer-home" href="index.html">Balik ka kaca utama ↑</a></footer>
 </body>
 </html>
