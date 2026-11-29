@@ -59,6 +59,16 @@
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const jumpLinks = [...document.querySelectorAll('[data-jump]')];
 
+  // Lesson bodies are open by default; their header controls can collapse/expand them.
+  cards.forEach((card) => {
+    const toggle = card.querySelector('.card-expand');
+    if (!toggle) return;
+    card.classList.add('is-expanded');
+    toggle.setAttribute('aria-expanded', 'true');
+    const icon = toggle.querySelector('span');
+    if (icon) icon.textContent = '−';
+  });
+
   const setActiveJump = (id) => jumpLinks.forEach((link) => {
     const active = link.getAttribute('href') === `#${id}` && !link.hidden;
     link.classList.toggle('is-active', active);
@@ -74,10 +84,7 @@
         item.classList.toggle('is-active', active);
         item.setAttribute('aria-pressed', String(active));
       });
-      cards.forEach((card) => {
-        card.hidden = filter !== 'all' && card.dataset.section !== filter;
-        if (!card.hidden) card.classList.remove('is-current');
-      });
+      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.section !== filter; });
       jumpLinks.forEach((link) => { link.hidden = filter !== 'all' && link.dataset.jump !== filter; });
       if (filter === 'all') {
         const firstVisible = cards.find((card) => !card.hidden);
@@ -90,16 +97,6 @@
         }
       }
       updateProgress();
-    });
-  });
-
-  document.querySelectorAll('.highlight-toggle').forEach((button) => {
-    button.addEventListener('click', () => {
-      const active = button.getAttribute('aria-pressed') === 'true';
-      button.setAttribute('aria-pressed', String(!active));
-      button.closest('.lesson-card').classList.toggle('is-highlighted', !active);
-      const label = button.querySelector('span');
-      if (label) label.textContent = active ? 'Sorot' : 'Disorot';
     });
   });
 
