@@ -58,6 +58,14 @@
   const cards = [...document.querySelectorAll('.lesson-card[data-section]')];
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const jumpLinks = [...document.querySelectorAll('[data-jump]')];
+
+  const setActiveJump = (id) => jumpLinks.forEach((link) => {
+    const active = link.getAttribute('href') === `#${id}` && !link.hidden;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const filter = button.dataset.filter;
@@ -67,15 +75,21 @@
         item.setAttribute('aria-pressed', String(active));
       });
       cards.forEach((card) => {
-        const visible = filter === 'all' || card.dataset.section === filter;
-        card.hidden = !visible;
-        if (visible) card.classList.remove('is-current');
+        card.hidden = filter !== 'all' && card.dataset.section !== filter;
+        if (!card.hidden) card.classList.remove('is-current');
       });
       jumpLinks.forEach((link) => { link.hidden = filter !== 'all' && link.dataset.jump !== filter; });
-      if (filter !== 'all') {
+      if (filter === 'all') {
+        const firstVisible = cards.find((card) => !card.hidden);
+        if (firstVisible) setActiveJump(firstVisible.id);
+      } else {
         const selectedCard = cards.find((card) => card.dataset.section === filter);
-        if (selectedCard) setActiveJump(selectedCard.id);
+        if (selectedCard) {
+          setActiveJump(selectedCard.id);
+          selectedCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
+      updateProgress();
     });
   });
 
@@ -89,12 +103,6 @@
     });
   });
 
-  const setActiveJump = (id) => jumpLinks.forEach((link) => {
-    const active = link.getAttribute('href') === `#${id}`;
-    link.classList.toggle('is-active', active);
-    if (active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
   if ('IntersectionObserver' in window && cards.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting && !entry.target.hidden)
@@ -103,6 +111,7 @@
     }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.1, 0.35, 0.6] });
     cards.forEach((card) => sectionObserver.observe(card));
   }
+
   document.querySelectorAll('.jump-bar a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const target = document.querySelector(link.getAttribute('href'));
