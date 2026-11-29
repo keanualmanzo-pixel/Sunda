@@ -59,7 +59,7 @@
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const jumpLinks = [...document.querySelectorAll('[data-jump]')];
 
-  // Lesson bodies are open by default; their header controls can collapse/expand them.
+  // Keep the material readable on arrival; the header control can collapse each section.
   cards.forEach((card) => {
     const toggle = card.querySelector('.card-expand');
     if (!toggle) return;
@@ -111,6 +111,27 @@
     });
   });
 
+  // Make each topic tile keyboard- and pointer-selectable for focused reading.
+  document.querySelectorAll('.lesson-card .lesson-subcard').forEach((tile) => {
+    tile.tabIndex = 0;
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('aria-pressed', 'false');
+    const toggleTile = () => {
+      const selected = tile.getAttribute('aria-pressed') === 'true';
+      tile.setAttribute('aria-pressed', String(!selected));
+      tile.classList.toggle('is-stage-active', !selected);
+    };
+    tile.addEventListener('click', (event) => {
+      if (event.target.closest('button, a')) return;
+      toggleTile();
+    });
+    tile.addEventListener('keydown', (event) => {
+      if (event.target !== tile || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      toggleTile();
+    });
+  });
+
   const stageButtons = [...document.querySelectorAll('.sequence-step')];
   const stageCards = [...document.querySelectorAll('.stage-card')];
   stageButtons.forEach((button) => {
@@ -121,7 +142,11 @@
         step.classList.toggle('is-active', active);
         step.setAttribute('aria-pressed', String(active));
       });
-      stageCards.forEach((card) => card.classList.toggle('is-stage-active', card.dataset.stageCard === selected));
+      stageCards.forEach((card) => {
+        const active = card.dataset.stageCard === selected;
+        card.classList.toggle('is-stage-active', active);
+        card.setAttribute('aria-pressed', String(active));
+      });
     });
   });
 
