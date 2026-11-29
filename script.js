@@ -72,6 +72,10 @@
         if (visible) card.classList.remove('is-current');
       });
       jumpLinks.forEach((link) => { link.hidden = filter !== 'all' && link.dataset.jump !== filter; });
+      if (filter !== 'all') {
+        const selectedCard = cards.find((card) => card.dataset.section === filter);
+        if (selectedCard) setActiveJump(selectedCard.id);
+      }
     });
   });
 
