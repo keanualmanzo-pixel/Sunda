@@ -12,15 +12,17 @@
 
   const revealItems = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          currentObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealItems.forEach((item) => observer.observe(item));
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+      revealObserver.observe(item);
+    });
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
@@ -33,7 +35,8 @@
       menuToggle.setAttribute('aria-expanded', String(!isOpen));
       menuOptions.setAttribute('aria-hidden', String(isOpen));
       menuOptions.classList.toggle('is-open', !isOpen);
-      menuToggle.querySelector('.button-arrow').textContent = isOpen ? '↓' : '↑';
+      const arrow = menuToggle.querySelector('.button-arrow');
+      if (arrow) arrow.textContent = isOpen ? '↓' : '↑';
     });
   }
 
@@ -49,6 +52,60 @@
       ripple.style.top = `${event.clientY - rect.top - diameter / 2}px`;
       button.appendChild(ripple);
       ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    });
+  });
+
+  const cards = [...document.querySelectorAll('.lesson-card[data-section]')];
+  const filterButtons = [...document.querySelectorAll('[data-filter]')];
+  const jumpLinks = [...document.querySelectorAll('[data-jump]')];
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach((card) => {
+        const visible = filter === 'all' || card.dataset.section === filter;
+        card.hidden = !visible;
+        if (visible) card.classList.remove('is-current');
+      });
+      jumpLinks.forEach((link) => { link.hidden = filter !== 'all' && link.dataset.jump !== filter; });
+    });
+  });
+
+  document.querySelectorAll('.highlight-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const active = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!active));
+      button.closest('.lesson-card').classList.toggle('is-highlighted', !active);
+      const label = button.querySelector('span');
+      if (label) label.textContent = active ? 'Sorot' : 'Disorot';
+    });
+  });
+
+  const setActiveJump = (id) => jumpLinks.forEach((link) => {
+    const active = link.getAttribute('href') === `#${id}`;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  if ('IntersectionObserver' in window && cards.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting && !entry.target.hidden)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveJump(visible.target.id);
+    }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.1, 0.35, 0.6] });
+    cards.forEach((card) => sectionObserver.observe(card));
+  }
+  document.querySelectorAll('.jump-bar a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target || target.hidden) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveJump(target.id);
     });
   });
 })();
