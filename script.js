@@ -103,6 +103,31 @@
     });
   });
 
+  document.querySelectorAll('.card-expand').forEach((button) => {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      const card = button.closest('.lesson-card');
+      button.setAttribute('aria-expanded', String(!expanded));
+      card.classList.toggle('is-expanded', !expanded);
+      const icon = button.querySelector('span');
+      if (icon) icon.textContent = expanded ? '+' : '−';
+    });
+  });
+
+  const stageButtons = [...document.querySelectorAll('.sequence-step')];
+  const stageCards = [...document.querySelectorAll('.stage-card')];
+  stageButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.stage;
+      stageButtons.forEach((step) => {
+        const active = step === button;
+        step.classList.toggle('is-active', active);
+        step.setAttribute('aria-pressed', String(active));
+      });
+      stageCards.forEach((card) => card.classList.toggle('is-stage-active', card.dataset.stageCard === selected));
+    });
+  });
+
   if ('IntersectionObserver' in window && cards.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting && !entry.target.hidden)
