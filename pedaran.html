@@ -4,33 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5efe6">
-  <meta name="description" content="Catetan Pedaran Sunda — tempat nyusun materi, bubuka, pedaran, jeung panutup.">
+  <meta name="description" content="Catetan Pedaran Sunda — materi budaya, tradisi, jeung téknik nulis pedaran.">
   <title>Catetan Pedaran — Tugas Catetan Sunda</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pedaran.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="pedaran-page" id="top">
   <div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
-  <header class="site-header"><a class="brand" href="index.html" aria-label="Catetan Sunda, halaman utama"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a><a class="header-back" href="index.html">← <span>Halaman utama</span></a></header>
-
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Catetan Sunda, halaman utama"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a>
+    <span class="header-note">RUMAH PANGAWERUH PRIANGAN</span>
+  </header>
   <main>
-    <section class="page-hero section-pad">
-      <div class="page-hero-copy" data-reveal><p class="eyebrow"><span class="eyebrow-line"></span> CATETAN 01 · BASA SUNDA</p><h1>Catetan<br><em>Pedaran.</em></h1><p class="hero-copy">Rohangan pikeun ngajelaskeun hiji jejer kalawan écés, puguh, tur méré pangaweruh.</p><div class="page-meta"><span>JEJER: TEKS PEDARAN</span><span>WAKTU MACA: SAKEDAP</span></div></div>
-      <div class="page-hero-art pedaran-art" aria-hidden="true" data-reveal><span class="art-sun-small"></span><span class="art-leaf leaf-one">✳</span><span class="art-leaf leaf-two">✳</span><span class="art-art-label">PANGAWERUH<br>JEUNG PEDARAN</span></div>
+    <section class="page-hero section-pad pedaran-hero">
+      <div class="page-hero-copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-line"></span> CATETAN 01 · BASA SUNDA</p>
+        <h1>Catetan<br><em>Pedaran.</em></h1>
+        <p class="hero-copy">Ngulik kabudayaan, tradisi, jeung cara nyusun pedaran kalawan écés. Unggal bahasan disusun dina rohanganana sorangan sangkan gampang dibaca.</p>
+        <div class="pedaran-hero-links"><a class="text-link" href="index.html">← Balik ka kaca utama</a><a class="text-link" href="wayang.html">Teraskeun ka catetan wayang →</a></div>
+      </div>
+      <div class="page-hero-art pedaran-art" aria-hidden="true" data-reveal><span class="art-sun-small"></span><span class="art-leaf leaf-one">✳</span><span class="art-leaf leaf-two">✳</span><span class="art-caption"><span>01 / 03</span><span>TATAR SUNDA</span></span></div>
     </section>
 
-    <section class="notes-layout section-pad">
-      <aside class="notes-aside" data-reveal><p class="eyebrow">DINA CATETAN</p><a href="#materi">01 / Judul materi</a><a href="#pendahuluan">02 / Bubuka</a><a href="#pembahasan">03 / Pedaran</a><a href="#penutup">04 / Panutup</a><div class="aside-ornament" aria-hidden="true">✳</div></aside>
-      <div class="notes-content">
-        <article class="note-block" id="materi" data-reveal><span class="note-number">01</span><div><p class="eyebrow">JUDUL MATERI</p><h2>[Tulis judul materi di dieu]</h2><p class="placeholder-hint">Conto: Kaéndahan Alam di Tatar Sunda</p></div></article>
-        <article class="note-block" id="pendahuluan" data-reveal><span class="note-number">02</span><div><p class="eyebrow">PENDAHULUAN / BUBUKA</p><h2>Ngawanohkeun jejer.</h2><p class="placeholder-copy">[Eusian ku bubuka anu ngenalkeun jejer. Terangkeun naon anu rék dipedar sarta naha éta jejer penting pikeun dipikanyaho.]</p></div></article>
-        <article class="note-block" id="pembahasan" data-reveal><span class="note-number">03</span><div><p class="eyebrow">ISI / PEDARAN</p><h2>Pedaran utama.</h2><p class="placeholder-copy">[Jelaskeun jejer sacara runtut. Eusian ku fakta, katerangan, conto, atawa data pangrojong. Anjeun tiasa nambihan sababaraha paragraf di dieu.]</p><div class="writing-lines" aria-hidden="true"><span></span><span></span><span></span></div></div></article>
-        <article class="note-block" id="penutup" data-reveal><span class="note-number">04</span><div><p class="eyebrow">PANUTUP / KACINDEKAN</p><h2>Ngaréngsékeun pedaran.</h2><p class="placeholder-copy">[Tulis kacindekan tina pedaran. Singgetkeun gagasan poko jeung, upami perlu, tambahkeun pamadegan atawa harepan.]</p></div></article>
+    <section class="lesson-area section-pad" aria-label="Materi pedaran">
+      <div class="lesson-toolbar" data-reveal>
+        <div class="lesson-toolbar-heading"><p class="eyebrow">PAMILIH JEJER</p><p>Pilih bahasan pikeun museurkeun bacaan.</p></div>
+        <div class="lesson-filters" role="group" aria-label="Filter bagian materi">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Sadaya Bahasan</button>
+          <button class="filter-button" type="button" data-filter="budaya" aria-pressed="false">1. Budaya</button>
+          <button class="filter-button" type="button" data-filter="unsur" aria-pressed="false">2. 7 Unsur</button>
+          <button class="filter-button" type="button" data-filter="tradisi" aria-pressed="false">3. Tradisi &amp; Upacara</button>
+          <button class="filter-button" type="button" data-filter="pedaran" aria-pressed="false">4. Pedaran</button>
+        </div>
+      </div>
+      <nav class="jump-bar" aria-label="Luncat ka bagian materi" data-reveal>
+        <span class="jump-label">LUNCAT KA</span>
+        <a href="#bagian-1" data-jump="budaya">01 <span>Budaya</span></a>
+        <a href="#bagian-2" data-jump="unsur">02 <span>7 Unsur</span></a>
+        <a href="#bagian-3" data-jump="tradisi">03 <span>Tradisi</span></a>
+        <a href="#bagian-4" data-jump="pedaran">04 <span>Pedaran</span></a>
+      </nav>
+
+      <div class="lesson-list">
+        <article class="lesson-card" id="bagian-1" data-section="budaya" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number">01</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 1</p><h2>Wangenan Budaya</h2></div><button class="highlight-toggle" type="button" aria-pressed="false" aria-label="Sorot bagian Wangenan Budaya">✳ <span>Sorot</span></button></header>
+          <div class="lesson-card-body">
+            <div class="lesson-subcard lesson-definition"><p class="subcard-label">WANGENAN</p><p>Budaya nyaéta sakabéh sistem gagasan, kalakuan, norma, sarta hasil karya manusa anu dipelajari sarta diwariskeun ti hiji generasi ka generasi saterusna dina kahirupan masarakat. Budaya sanés warisan génétis, tapi kabentuk ngaliwatan prosés diajar sarta adaptasi manusa jeung lingkunganana.</p></div>
+            <details class="lesson-subcard" open><summary>Fungsi utama budaya nyaéta:</summary><ul class="lesson-list-items"><li>Janten padoman hirup anu ngawangun paripolah jeung cara pandang individu.</li><li>Ngabantu jalma sangkan bisa ditarima sarta mibanda peran anu éféktif di tengah masarakat.</li></ul></details>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="bagian-2" data-section="unsur" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number">02</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 2</p><h2>Tujuh Unsur Kabudayaan Universal</h2><p class="lesson-kicker">Koentjaraningrat</p></div><button class="highlight-toggle" type="button" aria-pressed="false" aria-label="Sorot bagian Tujuh Unsur Kabudayaan">✳ <span>Sorot</span></button></header>
+          <div class="lesson-card-body">
+            <div class="lesson-subcard lesson-definition"><p>Unggal kabudayaan manusa di dunya ngawengku 7 unsur universal, nyaéta:</p></div>
+            <ol class="elements-grid">
+              <li><span class="mini-number">01</span><div><h3>Basa</h3><p>sarana komunikasi lisan, tulisan, sarta isyarat.</p></div></li>
+              <li><span class="mini-number">02</span><div><h3>Sistem Pangaweruh</h3><p>pamahaman manusa ngeunaan alam, kahirupan, sarta lingkungan.</p></div></li>
+              <li><span class="mini-number">03</span><div><h3>Organisasi Sosial</h3><p>tata cara ngatur hubungan jeung kelompok sosial di masarakat.</p></div></li>
+              <li><span class="mini-number">04</span><div><h3>Sistem Pakakas Hirup jeung Téhnologi</h3><p>parabot sarta cara ngolah sumber daya pikeun nyumponan kabutuhan hirup.</p></div></li>
+              <li><span class="mini-number">05</span><div><h3>Sistem Mata Pencaharian Hirup</h3><p>kagiatan ékonomi pikeun nyukupan kabutuhan sapopoé.</p></div></li>
+              <li><span class="mini-number">06</span><div><h3>Sistem Religi / Kaagamaan</h3><p>kayakinan, aturan moral, sarta prakték ibadah/spiritual.</p></div></li>
+              <li><span class="mini-number">07</span><div><h3>Kasenian</h3><p>ékspresi kaéndahan ngaliwatan sora, gerak, rupa, atanapi sastra.</p></div></li>
+            </ol>
+            <aside class="research-note"><span class="research-mark" aria-hidden="true">✳</span><div><p class="subcard-label">CATETAN PAMAREKAN WEBSITE / RISÉT LOKAL</p><p>Catetan kanggo pamarekan website/risét lokal: unsur-unsur ieu tiasa dilarapkeun pikeun niténan idéntitas budaya hiji wewengkon atanapi lembaga, sapertos SMAN 3 Bandung, ngaliwatan aspek pangaweruh, organisasi, téhnologi, sarta kasenian anu has.</p></div></aside>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="bagian-3" data-section="tradisi" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number">03</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 3</p><h2>Tradisi, Ritual, jeung Upacara</h2></div><button class="highlight-toggle" type="button" aria-pressed="false" aria-label="Sorot bagian Tradisi, Ritual, jeung Upacara">✳ <span>Sorot</span></button></header>
+          <div class="lesson-card-body">
+            <div class="concept-grid">
+              <details class="lesson-subcard concept-card" open><summary>Tradisi</summary><p>Kabiasaan, adat istiadat, kayakinan, sarta nilai-nilai anu diwariskeun ti karuhun sarta masih dipraktékkeun ku masarakat. Tradisi mibanda fungsi janten idéntitas budaya, nguatkeun duduluran/hubungan sosial, sarta ngajaga nilai luhur sangkan teu leungit kaéléhkeun ku parobahan jaman. Wangunna tiasa mangrupa adat istiadat (aturan teu tinulis anu ngatur paripolah) sarta tradisi lisan (carita rahayat, dongéng, pantun/lagu anu diwariskeun sacara lisan).</p></details>
+              <details class="lesson-subcard concept-card" open><summary>Ritual</summary><p>Runtuyan tindakan, ucapan, atanapi kagiatan anu dilaksanakeun sacara rutin, diulang-ulang, sarta mibanda prosedur husus kalayan makna simbolis anu jero. Dina kahirupan sosial jeung budaya, ritual jadi raketkeun hubungan masarakat sarta sarana pikeun ngawariskeun nilai-nilai luhur.</p></details>
+              <details class="lesson-subcard concept-card" open><summary>Upacara</summary><p>Runtuyan kagiatan formal atanapi adat anu dilaksanakeun dina waktu jeung tempat tangtu—seringna patali jeung kagiatan kaagamaan, panghormatan ka karuhun, atanapi momen penting kahirupan masarakat (contona upacara syukuran panén) kalayan niat sarta tata cara anu diatur.</p></details>
+            </div>
+            <details class="lesson-subcard similarities" open><summary>Kasaruaan Tradisi, Ritual, jeung Upacara:</summary><div class="similarity-grid"><div><span class="mini-number">01</span><p><strong>Pusaka Baheula:</strong> Nilai atanapi praktékna diwariskeun turun-temurun.</p></div><div><span class="mini-number">02</span><p><strong>Idéntitas Kelompok:</strong> Janten ciri khas anu ngabédakeun hiji masarakat jeung masarakat séjénna.</p></div><div><span class="mini-number">03</span><p><strong>Aturan Tatalaku:</strong> Ngandung norma atanapi aturan anu dicekel sarta dilaksanakeun ku anggota kelompokna.</p></div></div></details>
+          </div>
+        </article>
+
+        <article class="lesson-card" id="bagian-4" data-section="pedaran" data-reveal>
+          <header class="lesson-card-header"><span class="lesson-number">04</span><div class="lesson-heading"><p class="eyebrow">BAGIAN 4</p><h2>Wangenan Pedaran, Struktur, jeung Téknik Nulisna</h2></div><button class="highlight-toggle" type="button" aria-pressed="false" aria-label="Sorot bagian Wangenan Pedaran">✳ <span>Sorot</span></button></header>
+          <div class="lesson-card-body">
+            <div class="lesson-subcard lesson-definition"><p class="subcard-label">WANGENAN PEDARAN</p><p>Pedaran mangrupakeun tulisan anu sifatna ékspositoris (ngajelaskeun hiji objék, konsép, atanapi kagiatan) kalawan tujuan méré pamahaman anu jelas tur objektif ka nu maca.</p></div>
+            <div class="writing-grid">
+              <section class="writing-panel"><div class="subsection-heading"><span class="subsection-icon">A</span><div><p class="subcard-label">RUNTUYAN TULISAN</p><h3>Struktur Pedaran:</h3></div></div><ol class="numbered-steps"><li><span>01</span><p><strong>Bubuka:</strong> Ngawanohkeun objék/topik, wangenan singget, sarta tujuan tulisan.</p></li><li><span>02</span><p><strong>Eusi:</strong> Pedaran rinci ngeunaan objék, fakta, contona, atanapi prosésna.</p></li><li><span>03</span><p><strong>Panutup:</strong> Kacindekan (kasimpulan) tina sakabéh pedaran.</p></li></ol><p class="editor-note">(Beuki jero jeung kompléks eusina, biasana bagian bubuka ogé merlukeun panganteur anu leuwih taliti, sarta tulisan hadé upami kabuka kana kritik jeung saran ti nu maca).</p></section>
+              <section class="writing-panel"><div class="subsection-heading"><span class="subsection-icon">B</span><div><p class="subcard-label">CARA NGÉBRÉHKEUN</p><h3>Téknik Nulis Pedaran:</h3></div></div><ol class="numbered-steps"><li><span>01</span><p><strong>Idéntifikasi:</strong> Ngagali sarta ngadadarkeun ciri-ciri objék sacara rinci (misalna kaunikan sarta nilai-nilai sosialna).</p></li><li><span>02</span><p><strong>Klasifikasi:</strong> Ngagolongkeun atawa ngabagi objék dumasar kana kategori atawa sasaruaanana.</p></li><li><span>03</span><p><strong>Définisi:</strong> Méré katerangan singget sarta jelas ngeunaan harti hiji istilah atawa objék.</p></li><li><span>04</span><p><strong>Ilustrasi:</strong> Ngagambarkeun objék ngaliwatan conto nyata atawa gambaran situasi (kronologis/runut) sangkan gampang kabayang ku nu maca.</p></li><li><span>05</span><p><strong>Prosés:</strong> Ngajelaskeun léngkah-léngkah atanapi tata cara sacara runut (sapertos pituduh atawa prosés lumangsungna hiji kagiatan).</p></li></ol></section>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
-
     <section class="next-page section-pad" data-reveal><div><p class="eyebrow">CATETAN SALAJENGNA</p><h2>Hayu tepang<br>jeung <em>wayang.</em></h2></div><a class="button button-primary ripple" href="wayang.html"><span>Catetan Wayang</span><span class="button-arrow" aria-hidden="true">↗</span></a></section>
   </main>
-  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a><p>Ngamumule budaya, ngariksa carita.</p><a class="footer-home" href="index.html">← Balik ka halaman utama</a></footer>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ᮞ</span><span>Catetan Sunda</span></a><p>Ngamumule budaya, ngariksa carita.</p><a class="footer-top" href="#top">Balik ka luhur ↑</a></footer>
 </body>
 </html>
